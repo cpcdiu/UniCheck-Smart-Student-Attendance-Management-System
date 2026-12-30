@@ -1,0 +1,28 @@
+# Local configuration and secrets
+local.properties
+*.jks
+*.keystore
+
+# Gradle
+.gradle/
+.kotlin/
+build/
+**/build/
+
+# Built APKs / App Bundles / release outputs
+*.apk
+*.aab
+*.ap_
+app/release/
+
+# Android Studio / IntelliJ
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+*.hprof
+
+# OS files
+.DS_Store
+Thumbs.db

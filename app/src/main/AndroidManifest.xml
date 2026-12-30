@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+
+    <!-- NFC attendance (Phase 4). required="false": the app must install and
+         manual attendance must work on devices without NFC hardware. -->
+    <uses-permission android:name="android.permission.NFC"/>
+    <uses-feature android:name="android.hardware.nfc" android:required="false"/>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AttendanceTracker"
+        android:usesCleartextTraffic="false"
+        android:networkSecurityConfig="@xml/network_security_config">
+
+        <activity android:name=".activities.SplashActivity" android:exported="true"
+            android:theme="@style/Theme.AttendanceTracker.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".activities.LoginActivity" android:exported="false"
+            android:windowSoftInputMode="stateVisible|adjustResize"/>
+        <activity android:name=".activities.RegisterActivity" android:exported="false"
+            android:windowSoftInputMode="stateVisible|adjustResize"/>
+        <activity android:name=".activities.ForgotPasswordActivity" android:exported="false"
+            android:windowSoftInputMode="stateVisible|adjustResize"/>
+
+        <!--
+            exported="true" + a custom-scheme intent filter is required so
+            Android routes the password-reset email's link straight into this
+            activity instead of a browser. "unicheck://reset-password" must
+            exactly match RESET_REDIRECT_URL in ForgotPasswordActivity AND be
+            registered as an allowed Redirect URL in the Supabase dashboard
+            (Authentication → URL Configuration) — see that file for details.
+            launchMode singleTask so tapping the link again (e.g. the teacher
+            re-opens an old email) reuses/refreshes this same screen instead
+            of stacking duplicate instances.
+        -->
+        <activity android:name=".activities.ResetPasswordActivity" android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="stateVisible|adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="unicheck" android:host="reset-password"/>
+            </intent-filter>
+        </activity>
+        <!--
+            Mirrors ResetPasswordActivity below: exported="true" + a
+            custom-scheme intent filter so Android routes the signup
+            confirmation email's link straight into this activity instead
+            of a browser. "unicheck://confirm-email" must be registered as
+            an allowed Redirect URL in the Supabase dashboard (Authentication
+            → URL Configuration) — see EmailConfirmedActivity for details.
+            launchMode singleTask so tapping the link again reuses/refreshes
+            this same screen instead of stacking duplicate instances.
+        -->
+        <activity android:name=".activities.EmailConfirmedActivity" android:exported="true"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="unicheck" android:host="confirm-email"/>
+            </intent-filter>
+        </activity>
+        <activity android:name=".activities.MainActivity" android:exported="false"/>
+        <activity android:name=".activities.CardRegistrationActivity" android:exported="false"/>
+        <activity android:name=".activities.NfcAttendanceActivity" android:exported="false"/>
+        <activity android:name=".activities.StudentDashboardActivity" android:exported="false"/>
+        <activity android:name=".activities.AdminDashboardActivity" android:exported="false"/>
+        <activity android:name=".activities.TeacherManagementActivity" android:exported="false"/>
+        <activity android:name=".activities.AdminTeacherCoursesActivity" android:exported="false"/>
+        <activity android:name=".activities.AdminCourseDetailActivity" android:exported="false"/>
+        <activity android:name=".activities.RoutineManagementActivity" android:exported="false"/>
+        <activity android:name=".activities.ExamRoutineActivity" android:exported="false"/>
+        <activity android:name=".activities.CreateClassActivity" android:exported="false"/>
+        <activity android:name=".activities.ClassDetailActivity" android:exported="false"/>
+        <activity android:name=".activities.AddStudentActivity" android:exported="false"/>
+        <activity android:name=".activities.MarkAttendanceActivity" android:exported="false"/>
+        <activity android:name=".activities.AttendanceHistoryActivity" android:exported="false"/>
+        <activity android:name=".activities.DayClassDetailActivity" android:exported="false"/>
+        <activity android:name=".activities.StudentSummaryActivity" android:exported="false"/>
+        <activity android:name=".activities.AdminAttendanceRatioActivity" android:exported="false"/>
+        <activity android:name=".activities.AdminTeacherRatioActivity" android:exported="false"/>
+
+        <!--
+            Exposes generated PDF reports (see PdfReportGenerator, written to
+            the app's private cache dir) to other apps — PDF viewers, share
+            sheets, etc. — via a content:// URI instead of a raw file path,
+            which is required on API 24+ and enforced by StrictMode; a bare
+            file:// Uri handed to another app's Intent throws
+            FileUriExposedException.
+        -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths"/>
+        </provider>
+
+    </application>
+</manifest>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/background">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="?attr/actionBarSize"
+        android:background="@color/toolbar_bg" android:elevation="0dp"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:popupTheme="@style/PopupMenuOverlay"/>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:clipToPadding="false" android:paddingBottom="16dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                app:cardCornerRadius="20dp" app:cardElevation="0dp"
+                app:cardBackgroundColor="@color/surface"
+                app:strokeColor="@color/divider" app:strokeWidth="1dp"
+                android:layout_marginBottom="20dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="18dp">
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Add class to routine" android:fontFamily="sans-serif-bold"
+                        android:textSize="16sp" android:textColor="@color/text_primary"
+                        android:layout_marginBottom="14dp"/>
+
+                    <Spinner android:id="@+id/spinnerCourse"
+                        android:layout_width="match_parent" android:layout_height="50dp"
+                        android:layout_marginBottom="10dp" android:background="@drawable/bg_action_row"
+                        android:paddingStart="14dp" android:paddingEnd="36dp"/>
+
+                    <Spinner android:id="@+id/spinnerDay"
+                        android:layout_width="match_parent" android:layout_height="50dp"
+                        android:layout_marginBottom="10dp" android:background="@drawable/bg_action_row"
+                        android:paddingStart="14dp" android:paddingEnd="36dp"/>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginBottom="10dp">
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnStartTime"
+                            style="@style/AppButton.Outlined"
+                            android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
+                            android:layout_marginEnd="6dp" android:text="Start time"
+                            app:cornerRadius="16dp" app:strokeColor="@color/divider" app:strokeWidth="1dp"
+                            android:textColor="@color/text_primary"/>
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnEndTime"
+                            style="@style/AppButton.Outlined"
+                            android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
+                            android:layout_marginStart="6dp" android:text="End time"
+                            app:cornerRadius="16dp" app:strokeColor="@color/divider" app:strokeWidth="1dp"
+                            android:textColor="@color/text_primary"/>
+                    </LinearLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:hint="Room (optional)" android:layout_marginBottom="16dp"
+                        app:boxStrokeColor="@color/primary" app:hintTextColor="@color/text_secondary"
+                        app:boxCornerRadiusTopStart="16dp" app:boxCornerRadiusTopEnd="16dp"
+                        app:boxCornerRadiusBottomStart="16dp" app:boxCornerRadiusBottomEnd="16dp"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etRoom" android:layout_width="match_parent"
+                            android:layout_height="wrap_content" android:textSize="14sp"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAddRoutine"
+                        style="@style/AppButton.Primary"
+                        android:layout_width="match_parent"
+                        android:text="Add to Routine"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView android:id="@+id/tvCount"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                style="@style/Label.Eyebrow" android:textSize="12sp"
+                android:layout_marginStart="4dp" android:layout_marginBottom="10dp"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerRoutines"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"/>
+
+            <TextView android:id="@+id/tvEmptyState"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="No routine entries yet."
+                android:textColor="@color/text_secondary" android:textSize="13sp"
+                android:gravity="center" android:padding="24dp" android:visibility="gone"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
