@@ -300,7 +300,7 @@ Report security issues privately to the maintainer rather than in a public issue
 
 | Login | Teacher dashboard | Attendance | NFC attendance |
 |---|---|---|---|
-| `!IMG_20261231_111136.jpg` | `!IMG_20261231_110433.jpg` | `!IMG_20261231_110458.jpg` | `!IMG_20261231_110940.jpg` |
+| `https://github.com/cpcdiu/UniCheck-Smart-Student-Attendance-Management-System/blob/main/Screenshot/login.jpg?raw=true` | `!IMG_20261231_110433.jpg` | `!IMG_20261231_110458.jpg` | `!IMG_20261231_110940.jpg` |
 
 ## Contributing
 
