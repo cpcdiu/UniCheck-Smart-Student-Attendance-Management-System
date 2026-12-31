@@ -300,7 +300,7 @@ Report security issues privately to the maintainer rather than in a public issue
 
 | Login | Teacher dashboard | Attendance | NFC attendance |
 |---|---|---|---|
-| `screenshots/login.png` | `screenshots/dashboard.png` | `screenshots/attendance.png` | `screenshots/nfc.png` |
+| `IMG_20261231_111136.jpg` | `IMG_20261231_110433.jpg` | `IMG_20261231_110458.jpg` | `IMG_20261231_110940.jpg` |
 
 ## Contributing
 
