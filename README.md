@@ -293,6 +293,11 @@ Report security issues privately to the maintainer rather than in a public issue
 - Activity-to-activity transitions use Android defaults.
 - Local data is included in Android backups unless `allowBackup` is changed.
 - Signed release builds are not configured. The keystore setup is manual.
+## Screenshots
+
+| Login | Teacher dashboard | Attendance | NFC attendance |
+|---|---|---|---|
+| `![login](https://github.com/cpcdiu/UniCheck-Smart-Student-Attendance-Management-System/blob/54027740b276c3c6379576ea7661ed1ed33ff87d/Screenshot/login.jpg)` | `![dashboard](https://github.com/cpcdiu/UniCheck-Smart-Student-Attendance-Management-System/blob/54027740b276c3c6379576ea7661ed1ed33ff87d/Screenshot/dashboard.jpg)` | `![attandance](https://github.com/cpcdiu/UniCheck-Smart-Student-Attendance-Management-System/blob/54027740b276c3c6379576ea7661ed1ed33ff87d/Screenshot/attandance.jpg)` | `![NFC](https://github.com/cpcdiu/UniCheck-Smart-Student-Attendance-Management-System/blob/54027740b276c3c6379576ea7661ed1ed33ff87d/Screenshot/nfc_attandance.jpg)` |
 
 ## Contributing
 
