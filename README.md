@@ -12,7 +12,7 @@ manually or with NFC student cards, and generate PDF reports. Students view thei
 attendance and schedules. Administrators manage staff accounts and system settings.
 Data is stored locally on the device first, and synchronised with a Supabase
 (PostgreSQL) backend protected by row-level security.
-
+![login](https://github.com/cpcdiu/UniCheck-Smart-Student-Attendance-Management-System/blob/e45095fc29e89dfe75de7fdfccbcf2b78acab07c/Screenshot/login.jpg)
 ## Contents
 
 - [Features](#features)
