@@ -294,14 +294,6 @@ Report security issues privately to the maintainer rather than in a public issue
 - Local data is included in Android backups unless `allowBackup` is changed.
 - Signed release builds are not configured. The keystore setup is manual.
 
-## Screenshots
-
-> **Placeholder.** 
-
-| Login | Teacher dashboard | Attendance | NFC attendance |
-|---|---|---|---|
-| `![login](Screenshot/login.jpg)` | `![dashboard](https://github.com/cpcdiu/UniCheck-Smart-Student-Attendance-Management-System/blob/main/Screenshot/dashboard.jpg)` | `![attandance](https://github.com/cpcdiu/UniCheck-Smart-Student-Attendance-Management-System/blob/main/Screenshot/attandance.jpg?raw=true)` | `![NFC](https://github.com/cpcdiu/UniCheck-Smart-Student-Attendance-Management-System/blob/main/Screenshot/nfc_attandance.jpg?raw=true)` |
-
 ## Contributing
 
 1. Open an issue to discuss a change before starting larger work.
